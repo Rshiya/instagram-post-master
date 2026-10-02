@@ -24,20 +24,20 @@ export const AfterEffectsBlueprint: React.FC<AfterEffectsBlueprintProps> = ({
 2. Use Select Subject or Pen Tool to cleanly isolate the main subject into a dedicated layer named [Subject_Cutout].
 3. On the background layer, remove the subject and use Generative Fill or Content-Aware Fill to reconstruct a clean background plate [Background_Clean].
 4. Isolate ambient atmospheric dust, volumetric light rays, or fog onto a separate layer with Screen blend mode.
-5. Create the Persian typography layer using the Vazirmatn font (Bold for title, Light for English subtitle).`,
+5. Create the high-impact typography layer using Plus Jakarta Sans / Inter (Bold for headline, Light for value kicker / CTA).`,
     layerStack: [
       'Layer 1: Background Clean Plate (Z: +250px, Gaussian Blur: 8px)',
       'Layer 2: Ambient Particle / Fog Layer (Blend: Screen, Opacity: 15%)',
       'Layer 3: Main Subject Cutout (Z: 0px, Depth Mask applied)',
-      'Layer 4: Persian Kinetic Hook Text (Vazirmatn Bold, Tracking 0)',
-      'Layer 5: Minimal English Subtitle (Plus Jakarta Sans Light)',
+      'Layer 4: English Kinetic Hook Text (Plus Jakarta Sans Bold, Tracking -0.02em)',
+      'Layer 5: Client Value Subtitle / CTA (Inter Medium)',
       'Layer 6: Cinematic Letterbox & 35mm Grain Overlay',
     ],
     animationSteps: [
       'Camera Push: Create a 35mm 3D Camera in After Effects; push Z-Position from 0 to -120px over 6 seconds with smooth Ease-Out curve.',
       'Organic Breath Loop: Apply Puppet Pin to subject chest with expression loopOut("pingpong") on a 2.5s gentle cycle.',
       'Parallax Drift: Set background plate to move at 0.3x speed relative to subject, creating genuine cinematic 2.5D depth.',
-      'Kinetic Text Entrance: Reveal Persian title word-by-word with staggered 0.08s opacity and scale animators.',
+      'Kinetic Text Entrance: Reveal English headline word-by-word with staggered 0.08s opacity and scale animators.',
     ],
     speedRamping: '0:00 to 0:01 at 160% speed (instant visual pattern interrupt), settling to 100% from 0:01 to 0:05, and slowing to 70% slow-mo on the core punchline.',
     renderSettings: '1080x1350 (4:5) or 1080x1920 (9:16) at 30fps / 60fps, H.264 High Profile 4.2, 22Mbps target bitrate, Rec. 709 color space.',

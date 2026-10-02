@@ -14,6 +14,8 @@ import {
   TrendingUp,
   Layers,
   ChevronRight,
+  RefreshCw,
+  Lightbulb,
 } from 'lucide-react';
 
 interface SimpleLandingProps {
@@ -25,6 +27,8 @@ interface SimpleLandingProps {
   onDeleteAccount: (accId: string) => void;
   onOpenAdminPanel: (tab?: 'accounts' | 'insights' | 'comparison') => void;
   onStartPostForAccount: (account: AccountProfile, topic?: string) => void;
+  onOpenWorkspace?: (account: AccountProfile) => void;
+  onResetToTailoredAccounts?: () => void;
   isLoading?: boolean;
 }
 
@@ -37,6 +41,8 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
   onDeleteAccount,
   onOpenAdminPanel,
   onStartPostForAccount,
+  onOpenWorkspace,
+  onResetToTailoredAccounts,
   isLoading = false,
 }) => {
   const [showAddForm, setShowAddForm] = useState(false);
@@ -46,42 +52,97 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
   const [newHandle, setNewHandle] = useState('@');
   const [newName, setNewName] = useState('');
   const [newFollowers, setNewFollowers] = useState(1500);
-  const [newMode, setNewMode] = useState('Sad & Lonely (Midnight Thoughts)');
-  const [newTone, setNewTone] = useState('Philosophical, brooding, existential clarity with quiet intensity');
-  const [newSignoff, setNewSignoff] = useState('— در تاریکی، صدای سکوت واضح‌تر است | In darkness, silence speaks loudest.');
-  const [newColor, setNewColor] = useState('#38bdf8');
+  const [newMode, setNewMode] = useState('Tech Craftsman & AI / AEO Leverage (Electrician x Networking)');
+  const [newTone, setNewTone] = useState(
+    'High-agency craftsman engineer; physical luxury electrician & telecom precision meets AI, SEO, AEO & 3D leverage'
+  );
+  const [newSignoff, setNewSignoff] = useState(
+    '— From luxury high-voltage conduits to AI architectures: we build systems that generate revenue.'
+  );
+  const [newColor, setNewColor] = useState('#00f2fe');
 
   // Fast Topic Input State for currently selected account
   const [customTopic, setCustomTopic] = useState('');
 
-  // Sample quick topics per mode
-  const getQuickTopics = (mode: string) => {
-    const lower = mode.toLowerCase();
-    if (lower.includes('sad') || lower.includes('lone') || lower.includes('dark')) {
+  // Sample quick topics per mode and handle
+  const getQuickTopics = (mode: string, handle: string = '') => {
+    const combined = `${mode} ${handle}`.toLowerCase();
+
+    if (
+      combined.includes('superintel') ||
+      combined.includes('electric') ||
+      combined.includes('telecom') ||
+      combined.includes('network') ||
+      combined.includes('craftsman') ||
+      combined.includes('aeo') ||
+      combined.includes('seo')
+    ) {
       return [
-        'چرا در شلوغ‌ترین جاها تنهاتریم؟ (احساس انزوا)',
-        '3 AM thoughts: Why we stop reaching out',
-        'سکوت سنگین‌تر از هر کلمه‌ای است',
+        'Wiring luxury penthouses by day, building $5k AI/SEO client websites by night [B-Roll Timelapse]',
+        'Why traditional SEO is dead in 2026: How I rank client websites on Perplexity & ChatGPT (AEO)',
+        'How physical electrician & networking work taught me more about software architecture than college',
+        '5 high-leverage AI tools and 3D web techniques that make clients pay $10k without hesitation',
       ];
     }
-    if (lower.includes('fit') || lower.includes('hustle') || lower.includes('grit')) {
+
+    if (
+      combined.includes('pixel') ||
+      combined.includes('jammer') ||
+      combined.includes('houdini') ||
+      combined.includes('cosmic') ||
+      combined.includes('procedural') ||
+      combined.includes('render')
+    ) {
       return [
-        '5 قانون نانوشته دیسیپلین فولادی',
-        'Stop negotiating with your weakness',
-        'درد امروز یا حسرت فردا؟',
+        '10 Million Cosmic Particle Simulation in Houdini [Infinite Explore Loop]',
+        'Hypnotic space renders and lo-fi audio engineered for >100% Explore completion rate',
+        'The exact wordless visual formula to send a 3D reel viral across global Explore feeds',
+        'How to blend Houdini geometry nodes with AI art for mesmerizing audiovisual loops',
       ];
     }
-    if (lower.includes('happy') || lower.includes('color') || lower.includes('dopamine')) {
+
+    if (
+      combined.includes('heal') ||
+      combined.includes('happy') ||
+      combined.includes('diary') ||
+      combined.includes('growth') ||
+      combined.includes('soul')
+    ) {
       return [
-        'یک بهانه کوچک برای لبخند امروز',
-        'How to reset your dopamine in 10 minutes',
-        'اتفاق‌های قشنگ زمانی می‌افتن که رها کنی',
+        'A page from today\'s digital journal: Choosing peace over relentless perfectionism 🌿',
+        '3 micro-rituals to heal workplace burnout and reconnect with your daily purpose',
+        'A gentle reminder: You do not need to be flawlessly productive to be worthy',
+        'Evening decompression routine to quiet racing thoughts and wake up in positive frequency',
       ];
     }
+
+    if (
+      combined.includes('dance') ||
+      combined.includes('joke') ||
+      combined.includes('fun') ||
+      combined.includes('trend') ||
+      combined.includes('meme')
+    ) {
+      return [
+        'When the client asks for "just one small change" at 5:59 PM on a Friday [Trend Dance]',
+        'POV: In an official client meeting trying not to laugh at a bug [Dance Trend]',
+        'Jokes about everyday tech & freelance mistakes that everyone makes but nobody admits',
+        'Syncing 3-person dance choreography to the newest trending audio on Explore',
+      ];
+    }
+
+    if (combined.includes('sad') || combined.includes('lone') || combined.includes('dark')) {
+      return [
+        'Why deep thinkers end up solitary in crowded rooms (3 AM thoughts)',
+        '3 AM thoughts: Why we stop reaching out and focus on building',
+        'Silence is louder than words when your focus is locked',
+      ];
+    }
+
     return [
-      'هنر ساده‌سازی ذهن و محیط اطراف',
-      'Quiet luxury of living with less',
-      'سکوت ذهن در دنیای پرهیاهو',
+      'The secret algorithm ranking factor for organic Explore distribution in 2026',
+      'How to craft a 0-1.5 second visual hook that makes skipping impossible',
+      'The 3-step strategy to convert casual scrollers into high-ticket inbound clients',
     ];
   };
 
@@ -182,36 +243,65 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
                 onChange={(e) => {
                   const val = e.target.value;
                   setNewMode(val);
-                  if (val.includes('Sad')) {
+                  if (val.includes('Craftsman') || val.includes('Tech')) {
+                    setNewColor('#00f2fe');
+                    setNewTone('High-agency craftsman engineer; physical luxury electrician & telecom precision meets AI, SEO, AEO & 3D leverage');
+                    setNewSignoff('— From luxury high-voltage conduits to AI architectures: we build systems that generate revenue.');
+                  } else if (val.includes('Houdini')) {
+                    setNewColor('#a855f7');
+                    setNewTone('Hypnotic, procedural visual artist; universe-scale Houdini dynamics, ethereal AI aesthetics & ambient soundscapes');
+                    setNewSignoff('— Lost in cosmic particles & infinite procedural nodes.');
+                  } else if (val.includes('Healing') || val.includes('Diary')) {
+                    setNewColor('#10b981');
+                    setNewTone('Gentle, soothing, deeply empathetic; mindful reflections on healing, self-worth, and choosing daily joy');
+                    setNewSignoff('— Today, choosing happiness is a conscious daily practice. Be kind to your journey.');
+                  } else if (val.includes('Dance') || val.includes('Joke')) {
+                    setNewColor('#f59e0b');
+                    setNewTone('Hilarious, high-energy, meme-fluent; relatable daily struggles turned into viral dance laughs with trending beats');
+                    setNewSignoff('— Life is too serious; turn up the music, laugh at the bugs, and dance!');
+                  } else if (val.includes('Sad')) {
                     setNewColor('#38bdf8');
                     setNewTone('Philosophical, brooding, existential clarity with quiet intensity');
-                    setNewSignoff('— در تاریکی، صدای سکوت واضح‌تر است | In darkness, silence speaks loudest.');
+                    setNewSignoff('— In darkness, silence speaks loudest.');
                   } else if (val.includes('Fitness')) {
                     setNewColor('#ef4444');
                     setNewTone('Brutally honest, relentless, stoic warrior, no-nonsense discipline');
-                    setNewSignoff('— درد موقتی است؛ پشیمانی ابدی است | Pain is temporary; regret lasts forever.');
-                  } else if (val.includes('Happy')) {
-                    setNewColor('#fbbf24');
-                    setNewTone('Uplifting, high-dopamine, playful, emotionally warm, encouraging');
-                    setNewSignoff('— لبخندت همان معجزه‌ای است که امروز نیاز داری | Your smile is today’s miracle.');
+                    setNewSignoff('— Pain is temporary; regret lasts forever.');
                   } else {
                     setNewColor('#10b981');
                     setNewTone('Serene, poised, mindful, architectural, whispering wisdom');
-                    setNewSignoff('— در سکوت، همه چیز به سر جای خود بازمی‌گردد | In stillness, all finds alignment.');
+                    setNewSignoff('— In stillness, all finds alignment.');
                   }
                 }}
                 className="w-full px-3 py-2.5 bg-neutral-950 border border-neutral-800 rounded-xl text-xs text-neutral-100 focus:outline-none focus:border-rose-500"
               >
-                <option value="Sad & Lonely (Midnight Thoughts)">Sad & Lonely (Midnight Thoughts)</option>
-                <option value="Energetic Fitness & Hustle">Energetic Fitness & Hustle</option>
-                <option value="Colorful & Happy (Positive Energy)">Colorful & Happy (Positive Energy)</option>
-                <option value="Calm Aesthetic Minimalist">Calm Aesthetic Minimalist</option>
+                <option value="Tech Craftsman & AI / AEO Leverage (Electrician x Networking)">
+                  ⚡ Tech Craftsman & AI / AEO Leverage (Electrician x Networking)
+                </option>
+                <option value="Houdini Generative Art & Explore Visuals">
+                  🔮 Houdini Generative Art & Explore Visuals
+                </option>
+                <option value="Healing, Happiness & Self-Growth Diary">
+                  🌿 Healing, Happiness & Self-Growth Diary
+                </option>
+                <option value="Viral Dance, Relatable Jokes & Trend Audio">
+                  💃 Viral Dance, Relatable Jokes & Trend Audio
+                </option>
+                <option value="Sad & Lonely (Midnight Thoughts)">
+                  🌙 Sad & Lonely (Midnight Thoughts)
+                </option>
+                <option value="Energetic Fitness & Hustle">
+                  🔥 Energetic Fitness & Hustle
+                </option>
+                <option value="Calm Aesthetic Minimalist">
+                  🍵 Calm Aesthetic Minimalist
+                </option>
               </select>
             </div>
 
             <div>
               <label className="block text-xs font-medium text-neutral-300 mb-1">
-                Permanent Signature Signoff (Bilingual)
+                Permanent Signature Signoff (English)
               </label>
               <input
                 type="text"
@@ -316,6 +406,59 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
                     <p className="text-[11px] text-neutral-400 truncate mt-0.5">{acc.name}</p>
                   </div>
 
+                  {/* Channel-Specific Specialty Badges */}
+                  {acc.handle.toLowerCase().includes('superintel') && (
+                    <div className="flex flex-wrap gap-1">
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/60 font-semibold">
+                        💼 Freelance Web & AI Clients
+                      </span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">
+                        ⚡ Electrician x Telecom
+                      </span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">
+                        🏢 Lux Timelapses & AEO
+                      </span>
+                    </div>
+                  )}
+
+                  {acc.handle.toLowerCase().includes('pixel') && (
+                    <div className="flex flex-wrap gap-1">
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-950/80 text-purple-300 border border-purple-800/60">
+                        🔮 Houdini Generative Art
+                      </span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-950/80 text-purple-300 border border-purple-800/60">
+                        🌌 Explore Cosmic Loop
+                      </span>
+                    </div>
+                  )}
+
+                  {(acc.handle.toLowerCase().includes('happy') ||
+                    acc.mode.toLowerCase().includes('healing') ||
+                    acc.handle.toLowerCase().includes('diary')) && (
+                    <div className="flex flex-wrap gap-1">
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
+                        🌿 Digital Diary & Healing
+                      </span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
+                        ✨ Choose Happiness
+                      </span>
+                    </div>
+                  )}
+
+                  {(acc.handle.toLowerCase().includes('dance') ||
+                    acc.mode.toLowerCase().includes('dance') ||
+                    acc.handle.toLowerCase().includes('joke') ||
+                    acc.handle.toLowerCase().includes('fun')) && (
+                    <div className="flex flex-wrap gap-1">
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/60">
+                        💃 Viral Dance Trends
+                      </span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/60">
+                        😂 Relatable Jokes & Audio
+                      </span>
+                    </div>
+                  )}
+
                   {/* Followers & Posts stats with direct edit indicator */}
                   <div className="pt-2 border-t border-neutral-850/80 grid grid-cols-2 gap-2 text-xs">
                     <div>
@@ -344,7 +487,11 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
                     onClick={(e) => {
                       e.stopPropagation();
                       onSelectAccount(acc);
-                      onStartPostForAccount(acc);
+                      if (onOpenWorkspace) {
+                        onOpenWorkspace(acc);
+                      } else {
+                        onStartPostForAccount(acc);
+                      }
                     }}
                     className={`w-full py-2.5 font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                       isSelected
@@ -352,7 +499,8 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
                         : 'bg-neutral-800 hover:bg-neutral-750 text-neutral-200 border border-neutral-700'
                     }`}
                   >
-                    <span>Grow {acc.handle.replace('@', '')}</span>
+                    <Sparkles className="w-3.5 h-3.5 text-rose-400" />
+                    <span>Open AI Helper Workspace</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -382,6 +530,45 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
               </div>
             </div>
 
+            {/* 1-Click Name Suggester for the 3rd healing/diary page */}
+            {(activeAcc.handle.toLowerCase().includes('happy') ||
+              activeAcc.mode.toLowerCase().includes('healing') ||
+              activeAcc.handle.toLowerCase().includes('diary')) && (
+              <div className="p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-800/60 space-y-2 text-left">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-300">
+                    <Lightbulb className="w-3.5 h-3.5 text-emerald-400" />
+                    <span>Page 3 Name Suggester (Click to rename instantly):</span>
+                  </div>
+                  <span className="text-[10px] font-mono text-emerald-400/80">Healing & Self-Growth</span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { handle: '@choosehappiness.diary', name: 'Choose Happiness • Digital Diary' },
+                    { handle: '@healing.chronicles', name: 'Daily Healing Chronicles' },
+                    { handle: '@bloom_sanctuary', name: 'Mindful Bloom Sanctuary' },
+                    { handle: '@innerpeace.diary', name: 'Inner Peace Journal' },
+                  ].map((item, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => {
+                        onUpdateAccount({
+                          ...activeAcc,
+                          handle: item.handle,
+                          name: item.name,
+                        });
+                      }}
+                      className="px-2.5 py-1.5 rounded-lg bg-neutral-950 hover:bg-emerald-900/60 border border-emerald-800/70 text-xs font-mono text-emerald-200 transition-colors cursor-pointer flex items-center gap-1"
+                    >
+                      <span className="font-bold">{item.handle}</span>
+                      <span className="text-[10px] text-emerald-400/70">· {item.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="space-y-2">
               <label className="block text-xs font-semibold text-neutral-200">
                 What topic or feeling do you want to create for {activeAcc.handle} today?
@@ -392,7 +579,7 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
                   type="text"
                   value={customTopic}
                   onChange={(e) => setCustomTopic(e.target.value)}
-                  placeholder={`e.g. ${getQuickTopics(activeAcc.mode)[0]}`}
+                  placeholder={`e.g. ${getQuickTopics(activeAcc.mode, activeAcc.handle)[0]}`}
                   className="flex-1 px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-xs sm:text-sm text-neutral-100 focus:outline-none focus:border-rose-500 shadow-inner"
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
@@ -425,7 +612,7 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
                 1-CLICK TOPIC INSPIRATION FOR THIS SIGNATURE:
               </span>
               <div className="flex flex-wrap gap-2">
-                {getQuickTopics(activeAcc.mode).map((topic, idx) => (
+                {getQuickTopics(activeAcc.mode, activeAcc.handle).map((topic, idx) => (
                   <button
                     key={idx}
                     type="button"
@@ -445,6 +632,25 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
 
         {/* Global Hub Action Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          {onResetToTailoredAccounts && (
+            <button
+              onClick={() => {
+                if (
+                  confirm(
+                    'Reset your studio to the 4 studied channels (@superintelliget, @pixeljammer, Choose Happiness, Dance & Jokes)?'
+                  )
+                ) {
+                  onResetToTailoredAccounts();
+                }
+              }}
+              className="px-5 py-2.5 text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-cyan-300 hover:text-cyan-200 rounded-xl border border-cyan-800/60 flex items-center gap-2 transition-colors cursor-pointer shadow-lg group"
+              title="Synchronize and restore the 4 studied accounts"
+            >
+              <RefreshCw className="w-4 h-4 text-cyan-400 group-hover:rotate-180 transition-transform duration-500" />
+              <span>Sync 4 Studied Channels</span>
+            </button>
+          )}
+
           <button
             onClick={() => onOpenAdminPanel('insights')}
             className="px-5 py-2.5 text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-neutral-200 rounded-xl border border-neutral-700 flex items-center gap-2 transition-colors cursor-pointer shadow-lg group"
@@ -553,7 +759,7 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
 
             <div>
               <label className="block text-xs font-medium text-neutral-300 mb-1">
-                Signature Signoff Phrase (Bilingual)
+                Signature Signoff Phrase (English)
               </label>
               <input
                 type="text"
@@ -668,30 +874,59 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
                 onChange={(e) => {
                   const val = e.target.value;
                   setNewMode(val);
-                  if (val.includes('Sad')) {
+                  if (val.includes('Craftsman') || val.includes('Tech')) {
+                    setNewColor('#00f2fe');
+                    setNewTone('High-agency craftsman engineer; physical luxury electrician & telecom precision meets AI, SEO, AEO & 3D leverage');
+                    setNewSignoff('— From luxury high-voltage conduits to AI architectures: we build systems that generate revenue.');
+                  } else if (val.includes('Houdini')) {
+                    setNewColor('#a855f7');
+                    setNewTone('Hypnotic, procedural visual artist; universe-scale Houdini dynamics, ethereal AI aesthetics & ambient soundscapes');
+                    setNewSignoff('— Lost in cosmic particles & infinite procedural nodes.');
+                  } else if (val.includes('Healing') || val.includes('Diary')) {
+                    setNewColor('#10b981');
+                    setNewTone('Gentle, soothing, deeply empathetic; mindful reflections on healing, self-worth, and choosing daily joy');
+                    setNewSignoff('— Today, choosing happiness is a conscious daily practice. Be kind to your journey.');
+                  } else if (val.includes('Dance') || val.includes('Joke')) {
+                    setNewColor('#f59e0b');
+                    setNewTone('Hilarious, high-energy, meme-fluent; relatable daily struggles turned into viral dance laughs with trending beats');
+                    setNewSignoff('— Life is too serious; turn up the music, laugh at the bugs, and dance!');
+                  } else if (val.includes('Sad')) {
                     setNewColor('#38bdf8');
                     setNewTone('Philosophical, brooding, existential clarity with quiet intensity');
-                    setNewSignoff('— در تاریکی، صدای سکوت واضح‌تر است | In darkness, silence speaks loudest.');
+                    setNewSignoff('— In darkness, silence speaks loudest.');
                   } else if (val.includes('Fitness')) {
                     setNewColor('#ef4444');
                     setNewTone('Brutally honest, relentless, stoic warrior, no-nonsense discipline');
-                    setNewSignoff('— درد موقتی است؛ پشیمانی ابدی است | Pain is temporary; regret lasts forever.');
-                  } else if (val.includes('Happy')) {
-                    setNewColor('#fbbf24');
-                    setNewTone('Uplifting, high-dopamine, playful, emotionally warm, encouraging');
-                    setNewSignoff('— لبخندت همان معجزه‌ای است که امروز نیاز داری | Your smile is today’s miracle.');
+                    setNewSignoff('— Pain is temporary; regret lasts forever.');
                   } else {
                     setNewColor('#10b981');
                     setNewTone('Serene, poised, mindful, architectural, whispering wisdom');
-                    setNewSignoff('— در سکوت، همه چیز به سر جای خود بازمی‌گردد | In stillness, all finds alignment.');
+                    setNewSignoff('— In stillness, all finds alignment.');
                   }
                 }}
                 className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs text-neutral-100 focus:outline-none focus:border-rose-500"
               >
-                <option value="Sad & Lonely (Midnight Thoughts)">Sad & Lonely (Midnight Thoughts)</option>
-                <option value="Energetic Fitness & Hustle">Energetic Fitness & Hustle</option>
-                <option value="Colorful & Happy (Positive Energy)">Colorful & Happy (Positive Energy)</option>
-                <option value="Calm Aesthetic Minimalist">Calm Aesthetic Minimalist</option>
+                <option value="Tech Craftsman & AI / AEO Leverage (Electrician x Networking)">
+                  ⚡ Tech Craftsman & AI / AEO Leverage (Electrician x Networking)
+                </option>
+                <option value="Houdini Generative Art & Explore Visuals">
+                  🔮 Houdini Generative Art & Explore Visuals
+                </option>
+                <option value="Healing, Happiness & Self-Growth Diary">
+                  🌿 Healing, Happiness & Self-Growth Diary
+                </option>
+                <option value="Viral Dance, Relatable Jokes & Trend Audio">
+                  💃 Viral Dance, Relatable Jokes & Trend Audio
+                </option>
+                <option value="Sad & Lonely (Midnight Thoughts)">
+                  🌙 Sad & Lonely (Midnight Thoughts)
+                </option>
+                <option value="Energetic Fitness & Hustle">
+                  🔥 Energetic Fitness & Hustle
+                </option>
+                <option value="Calm Aesthetic Minimalist">
+                  🍵 Calm Aesthetic Minimalist
+                </option>
               </select>
             </div>
 
@@ -710,7 +945,7 @@ export const SimpleLanding: React.FC<SimpleLandingProps> = ({
 
             <div>
               <label className="block text-xs font-medium text-neutral-300 mb-1">
-                Permanent Signature Signoff (Bilingual)
+                Permanent Signature Signoff (English)
               </label>
               <input
                 type="text"

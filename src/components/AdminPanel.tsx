@@ -33,6 +33,7 @@ interface AdminPanelProps {
   onUpdateLoggedPosts: (posts: LoggedPostInsight[]) => void;
   activeAccountId: string;
   onSelectAccount: (account: AccountProfile) => void;
+  onResetToTailoredAccounts?: () => void;
   initialTab?: 'accounts' | 'insights' | 'comparison';
   onBack?: () => void;
 }
@@ -44,6 +45,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   onUpdateLoggedPosts,
   activeAccountId,
   onSelectAccount,
+  onResetToTailoredAccounts,
   initialTab = 'insights',
   onBack,
 }) => {
@@ -84,12 +86,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [newAccountForm, setNewAccountForm] = useState({
     handle: '@',
     name: '',
-    mode: 'Sad & Lonely (Midnight Thoughts)',
-    themeColor: '#38bdf8',
+    mode: 'Tech Craftsman & AI / AEO Leverage (Electrician x Networking)',
+    themeColor: '#00f2fe',
     followers: 1000,
-    signatureVoice: 'Philosophical, brooding, existential empathy',
-    signatureSignoff: '— ثبت در بایگانی ذهن | Archived in the mind.',
-    targetAudience: 'Nocturnal thinkers and deep readers',
+    signatureVoice:
+      'High-agency craftsman engineer; physical luxury electrician & telecom precision meets AI, SEO, AEO & 3D leverage',
+    signatureSignoff:
+      '— From luxury conduits to high-converting AI code; we build the future. DM "AUDIT" for web architecture.',
+    targetAudience: 'Tech craftsmen, founders, businesses looking for AI, SEO and modern web architecture',
   });
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -723,17 +727,41 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       {/* TAB 3: Account Profiles Management (Edit, Add, Remove) */}
       {activeTab === 'accounts' && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-neutral-100">
-              Manage Instagram Channels ({accounts.length} Active)
-            </h3>
-            <button
-              onClick={() => setIsAddingNewAccount(true)}
-              className="px-3.5 py-1.5 text-xs font-bold bg-neutral-800 hover:bg-neutral-700 text-neutral-100 rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <Plus className="w-3.5 h-3.5 text-rose-400" />
-              <span>Add New Account</span>
-            </button>
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <div>
+              <h3 className="text-sm font-bold text-neutral-100">
+                Manage Instagram Channels ({accounts.length} Active)
+              </h3>
+              <p className="text-xs text-neutral-400">Edit handles, follower counts, and locked signature styles</p>
+            </div>
+            <div className="flex items-center gap-2">
+              {onResetToTailoredAccounts && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (
+                      confirm(
+                        'Reset your studio to the 4 studied channels (@superintelliget, @pixeljammer, Choose Happiness, Dance & Jokes)?'
+                      )
+                    ) {
+                      onResetToTailoredAccounts();
+                    }
+                  }}
+                  className="px-3.5 py-1.5 text-xs font-semibold bg-cyan-950/60 hover:bg-cyan-900/60 text-cyan-300 rounded-xl border border-cyan-800/80 flex items-center gap-1.5 transition-colors cursor-pointer"
+                  title="Restore or synchronize the 4 studied channels"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Sync 4 Studied Channels</span>
+                </button>
+              )}
+              <button
+                onClick={() => setIsAddingNewAccount(true)}
+                className="px-3.5 py-1.5 text-xs font-bold bg-neutral-800 hover:bg-neutral-700 text-neutral-100 rounded-xl border border-neutral-700 flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5 text-rose-400" />
+                <span>Add New Account</span>
+              </button>
+            </div>
           </div>
 
           {/* Accounts List */}
@@ -773,6 +801,59 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                   </div>
                 </div>
 
+                {/* Channel-Specific Specialty Badges */}
+                {acc.handle.toLowerCase().includes('superintel') && (
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">
+                      ⚡ Electrician x Telecom Work
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">
+                      🏢 Lux Building Timelapses · AI/SEO/AEO Tips
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
+                      💼 Freelance Website & AI Clients
+                    </span>
+                  </div>
+                )}
+
+                {acc.handle.toLowerCase().includes('pixel') && (
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950/80 text-purple-300 border border-purple-800/60">
+                      🔮 Houdini Procedural Physics
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-purple-950/80 text-purple-300 border border-purple-800/60">
+                      🌌 Cosmic Universe Explore Loop
+                    </span>
+                  </div>
+                )}
+
+                {(acc.handle.toLowerCase().includes('happy') ||
+                  acc.mode.toLowerCase().includes('healing') ||
+                  acc.handle.toLowerCase().includes('diary')) && (
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
+                      🌿 Digital Healing Diary
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-300 border border-emerald-800/60">
+                      ✨ Choose Happiness & Self-Growth
+                    </span>
+                  </div>
+                )}
+
+                {(acc.handle.toLowerCase().includes('dance') ||
+                  acc.mode.toLowerCase().includes('dance') ||
+                  acc.handle.toLowerCase().includes('joke') ||
+                  acc.handle.toLowerCase().includes('fun')) && (
+                  <div className="flex flex-wrap gap-1.5">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/60">
+                      💃 Viral Dance Trends
+                    </span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/80 text-amber-300 border border-amber-800/60">
+                      😂 Relatable Work Comedy & Trending Music
+                    </span>
+                  </div>
+                )}
+
                 <div className="space-y-1.5 text-xs text-neutral-300">
                   <div>
                     <span className="text-neutral-500 font-mono text-[11px] block">FOLLOWERS:</span>
@@ -788,7 +869,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
 
                   <div>
                     <span className="text-neutral-500 font-mono text-[11px] block">SIGNATURE SIGNOFF MARK:</span>
-                    <p className="text-rose-400 font-persian font-medium" dir="rtl">
+                    <p className="text-rose-400 font-mono font-medium">
                       {acc.signatureSignoff}
                     </p>
                   </div>
@@ -889,16 +970,15 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-neutral-300 mb-1 font-persian">
-                    خط امضای ثابت انتهای پست (Sign-off Mark)
+                  <label className="block text-xs font-medium text-neutral-300 mb-1">
+                    Permanent Signature Sign-off (English)
                   </label>
                   <input
                     type="text"
                     value={newAccountForm.signatureSignoff}
                     onChange={(e) => setNewAccountForm({ ...newAccountForm, signatureSignoff: e.target.value })}
-                    placeholder="— در تاریکی، صدای سکوت واضح‌تر است..."
-                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs text-neutral-100 focus:outline-none focus:border-rose-500 font-persian"
-                    dir="rtl"
+                    placeholder="— Crafting resilient systems. DM 'AUDIT' to build your next AI site."
+                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs text-neutral-100 focus:outline-none focus:border-rose-500 font-mono"
                     required
                   />
                 </div>
@@ -1012,15 +1092,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-neutral-300 mb-1 font-persian">
-                    خط امضای ثابت انتهای پست
+                  <label className="block text-xs font-medium text-neutral-300 mb-1">
+                    Permanent Signature Sign-off (English)
                   </label>
                   <input
                     type="text"
                     value={editingAccount.signatureSignoff}
                     onChange={(e) => setEditingAccount({ ...editingAccount, signatureSignoff: e.target.value })}
-                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs text-neutral-100 focus:outline-none focus:border-rose-500 font-persian"
-                    dir="rtl"
+                    className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs text-neutral-100 focus:outline-none focus:border-rose-500 font-mono"
                     required
                   />
                 </div>

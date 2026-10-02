@@ -49,7 +49,7 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [extraInstructions, setExtraInstructions] = useState('');
   const [copiedField, setCopiedField] = useState<string | null>(null);
-  const [captionViewStyle, setCaptionViewStyle] = useState<'trendy_english' | 'bilingual' | 'persian'>('trendy_english');
+  const [captionViewStyle, setCaptionViewStyle] = useState<'client_magnet' | 'viral_breakdown'>('client_magnet');
 
   // When persona changes, update customTone and customSignoff
   React.useEffect(() => {
@@ -96,13 +96,13 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
               <span aria-hidden="true">·</span>
               <span>{activePersona.name} Strategy</span>
               <span aria-hidden="true">·</span>
-              <span className="text-emerald-400">Persian Artwork + Viral English Captions</span>
+              <span className="text-emerald-400">English Explore & Client Acquisition</span>
             </div>
             <h2 className="text-xl font-bold text-neutral-100 tracking-tight">
               Instagram Prompt Generator & Explore Haunter
             </h2>
             <p className="text-xs text-neutral-400 max-w-2xl leading-relaxed">
-              Engineered with Gemini to produce high-retention Persian artwork text, trendy scroll-stopping captions, 2.5D After Effects motion blueprints, and explore-ready hashtag matrices.
+              Engineered with Gemini to produce high-retention English visual hooks, client-converting captions, 2.5D After Effects motion blueprints, and explore-ready hashtag matrices.
             </p>
           </div>
 
@@ -145,8 +145,7 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
                 type="text"
                 value={customSignoff}
                 onChange={(e) => setCustomSignoff(e.target.value)}
-                className="w-full px-3 py-2 text-xs bg-neutral-950 border border-neutral-800 rounded-lg text-neutral-200 focus:outline-none focus:border-rose-500/60 font-persian"
-                dir="rtl"
+                className="w-full px-3 py-2 text-xs bg-neutral-950 border border-neutral-800 rounded-lg text-neutral-200 focus:outline-none focus:border-rose-500/60 font-mono"
                 placeholder="Permanent closing sign-off line..."
               />
               <p className="text-[11px] text-neutral-500 mt-1">
@@ -167,7 +166,7 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
               <span className="text-[11px] font-normal text-rose-400">Algorithm scans hook semantics</span>
             </label>
             <span className="text-xs text-neutral-500">
-              English or Persian inputs supported
+              English inputs optimized for high-ticket client conversion
             </span>
           </div>
 
@@ -176,7 +175,7 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
               rows={3}
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              placeholder="e.g. Why solitude builds empires while shallow crowds drain your focus, or The harsh reality about starting over at 30..."
+              placeholder="e.g. Why luxury builders and founders hire full-stack craftsmen, or The death of traditional SEO in the AI search era..."
               className="w-full px-4 py-3 bg-neutral-950 border border-neutral-800 rounded-xl text-sm text-neutral-100 placeholder:text-neutral-600 focus:outline-none focus:border-rose-500/70 focus:ring-1 focus:ring-rose-500/50 transition-all"
               required
             />
@@ -193,8 +192,7 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
                   key={idx}
                   type="button"
                   onClick={() => handleTopicSelect(sample)}
-                  className="text-xs px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-neutral-100 border border-neutral-800 transition-colors font-persian text-right cursor-pointer"
-                  dir="rtl"
+                  className="text-xs px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-neutral-100 border border-neutral-800 transition-colors font-sans cursor-pointer"
                 >
                   {sample}
                 </button>
@@ -352,17 +350,17 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-neutral-950/70 p-4 rounded-lg border border-neutral-850">
-              <div className="text-right" dir="rtl">
-                <span className="text-[11px] text-neutral-400 font-mono block mb-1">Artwork Persian Text (Vazirmatn):</span>
-                <p className="text-base font-bold text-neutral-100 font-persian leading-relaxed">
-                  {currentPost.hookPersian}
+              <div>
+                <span className="text-[11px] text-neutral-400 font-mono block mb-1">High-Impact English Hook (Explore Dwell):</span>
+                <p className="text-base font-bold text-neutral-100 font-english leading-relaxed">
+                  {currentPost.hookEnglish}
                 </p>
               </div>
 
-              <div className="text-left" dir="ltr">
-                <span className="text-[11px] text-neutral-400 block mb-1 font-mono">Aesthetic English Subtitle:</span>
+              <div>
+                <span className="text-[11px] text-neutral-400 block mb-1 font-mono">Client Conversion Angle / Subtitle:</span>
                 <p className="text-sm font-medium text-neutral-300 font-english italic tracking-wide">
-                  "{currentPost.hookEnglish}"
+                  "{currentPost.hookPersian || currentPost.hookEnglish}"
                 </p>
               </div>
             </div>
@@ -413,7 +411,7 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
             </div>
           </div>
 
-          {/* Caption & Body with Trendy English vs Bilingual Toggle */}
+          {/* Caption & Body with Client Magnet vs Deep Breakdown Toggle */}
           <div className="bg-neutral-900/60 border border-neutral-800 rounded-xl p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
@@ -421,49 +419,38 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
                   Instagram Caption Formats
                 </h4>
                 <span className="text-neutral-500">·</span>
-                <span className="text-xs text-neutral-400">Choose your audience style</span>
+                <span className="text-xs text-neutral-400">Optimized for client conversion & DMs</span>
               </div>
 
               {/* Caption Style Switcher */}
               <div className="flex items-center gap-1 bg-neutral-950 p-1 rounded-lg border border-neutral-800 self-start sm:self-auto">
                 <button
                   type="button"
-                  onClick={() => setCaptionViewStyle('trendy_english')}
+                  onClick={() => setCaptionViewStyle('client_magnet')}
                   className={`px-3 py-1 text-xs rounded transition-all cursor-pointer ${
-                    captionViewStyle === 'trendy_english'
+                    captionViewStyle === 'client_magnet'
                       ? 'bg-neutral-800 text-neutral-100 font-bold shadow-sm'
                       : 'text-neutral-400 hover:text-neutral-200'
                   }`}
                 >
-                  Trending English 🔥
+                  Client Magnet (DM CTA) 💼
                 </button>
                 <button
                   type="button"
-                  onClick={() => setCaptionViewStyle('bilingual')}
+                  onClick={() => setCaptionViewStyle('viral_breakdown')}
                   className={`px-3 py-1 text-xs rounded transition-all cursor-pointer ${
-                    captionViewStyle === 'bilingual'
+                    captionViewStyle === 'viral_breakdown'
                       ? 'bg-neutral-800 text-neutral-100 font-bold shadow-sm'
                       : 'text-neutral-400 hover:text-neutral-200'
                   }`}
                 >
-                  Bilingual Pair
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCaptionViewStyle('persian')}
-                  className={`px-3 py-1 text-xs rounded transition-all cursor-pointer ${
-                    captionViewStyle === 'persian'
-                      ? 'bg-neutral-800 text-neutral-100 font-bold shadow-sm'
-                      : 'text-neutral-400 hover:text-neutral-200'
-                  }`}
-                >
-                  Deep Persian
+                  Full Roadmap / Explore ⚡
                 </button>
               </div>
             </div>
 
             <div className="bg-neutral-950 p-4 rounded-lg border border-neutral-850 space-y-3">
-              {captionViewStyle === 'trendy_english' && (
+              {captionViewStyle === 'client_magnet' && (
                 <div className="space-y-3">
                   <div className="text-xs text-neutral-200 font-english leading-relaxed whitespace-pre-line">
                     {currentPost.trendyEnglishCaption || currentPost.bodyEnglish}
@@ -474,26 +461,12 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
                 </div>
               )}
 
-              {captionViewStyle === 'bilingual' && (
+              {captionViewStyle === 'viral_breakdown' && (
                 <div className="space-y-4">
                   <div className="text-xs text-neutral-200 font-english leading-relaxed whitespace-pre-line">
-                    {currentPost.trendyEnglishCaption || currentPost.bodyEnglish}
+                    {currentPost.bodyEnglish}
                   </div>
-                  <div className="pt-3 border-t border-neutral-900 text-xs text-neutral-300 font-persian leading-relaxed whitespace-pre-line text-right" dir="rtl">
-                    {currentPost.bodyPersian}
-                  </div>
-                  <div className="pt-2 border-t border-neutral-900 text-xs font-mono text-rose-400 text-right" dir="rtl">
-                    {currentPost.signatureSignoff}
-                  </div>
-                </div>
-              )}
-
-              {captionViewStyle === 'persian' && (
-                <div className="space-y-3 text-right" dir="rtl">
-                  <div className="text-xs text-neutral-200 font-persian leading-relaxed whitespace-pre-line">
-                    {currentPost.bodyPersian}
-                  </div>
-                  <div className="pt-2 border-t border-neutral-900 text-xs font-bold text-rose-400 font-persian">
+                  <div className="pt-2 border-t border-neutral-900 text-xs font-mono text-rose-400">
                     {currentPost.signatureSignoff}
                   </div>
                 </div>
@@ -507,11 +480,9 @@ export const PromptStudio: React.FC<PromptStudioProps> = ({
                 <button
                   onClick={() => {
                     const captionText =
-                      captionViewStyle === 'trendy_english'
-                        ? `${currentPost.trendyEnglishCaption || currentPost.bodyEnglish}\n\n${currentPost.signatureSignoff}\n\n${currentPost.algorithmHaunt.hashtagTiers.broadExplore.join(' ')}`
-                        : captionViewStyle === 'bilingual'
-                        ? `${currentPost.trendyEnglishCaption || currentPost.bodyEnglish}\n\n${currentPost.bodyPersian}\n\n${currentPost.signatureSignoff}\n\n${currentPost.algorithmHaunt.hashtagTiers.broadExplore.join(' ')}`
-                        : `${currentPost.bodyPersian}\n\n${currentPost.signatureSignoff}\n\n${currentPost.algorithmHaunt.hashtagTiers.broadExplore.join(' ')}`;
+                      captionViewStyle === 'client_magnet'
+                        ? `${currentPost.trendyEnglishCaption || currentPost.bodyEnglish}\n\n${currentPost.signatureSignoff}\n\n${currentPost.algorithmHaunt.hashtagTiers.broadExplore.join(' ')} ${currentPost.algorithmHaunt.hashtagTiers.nichePersian.join(' ')}`
+                        : `${currentPost.bodyEnglish}\n\n${currentPost.signatureSignoff}\n\n${currentPost.algorithmHaunt.hashtagTiers.broadExplore.join(' ')} ${currentPost.algorithmHaunt.hashtagTiers.nichePersian.join(' ')}`;
                     handleCopy(captionText, 'full_caption');
                   }}
                   className="px-3 py-1 text-xs bg-neutral-900 hover:bg-neutral-850 text-neutral-300 rounded border border-neutral-800 flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"

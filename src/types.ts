@@ -1,10 +1,17 @@
 export type AspectRatio = '4:5' | '9:16' | '1:1';
 export type ContentType = 'reel' | 'carousel' | 'single';
+export type BrainProvider = 'gemini' | 'openai' | 'claude' | 'groq';
+
+export interface BrainConfig {
+  provider: BrainProvider;
+  model: string;
+  customApiKey?: string;
+}
 
 export interface Persona {
   id: string;
   name: string;
-  persianTitle: string;
+  persianTitle: string; // Retained for backwards compatibility, contains English subtitle
   tagline: string;
   description: string;
   signatureTone: string;
@@ -24,6 +31,7 @@ export interface CarouselSlide {
   headlinePersian: string;
   headlineEnglish: string;
   bodyPersian: string;
+  bodyEnglish?: string;
   visualCue: string;
 }
 
@@ -76,18 +84,146 @@ export interface AccountProfile {
   mode: string;
   themeColor: string;
   followers: number;
+  reactionsCount?: number; // How many reactions the posts created here got
   postsCount: number;
   streak: number;
   signatureVoice: string;
   signatureSignoff: string;
   targetAudience: string;
+  pinnedHashtags?: string[];
+  customVisualNotes?: string;
+}
+
+export interface BrainstormedIdea {
+  id: string;
+  title: string;
+  hookText: string;
+  format: string;
+  narrativeAngle: string;
+  whyItWorks: string;
+  clientOrGrowthOutcome: string;
+  suggestedAudioQuery: string;
+}
+
+export interface BrainstormResult {
+  channelAgentSummary: string;
+  searchGuidance: {
+    recommendedKeywords: string[];
+    whatToLookFor: string;
+  };
+  ideas: BrainstormedIdea[];
+}
+
+export interface VideoCut {
+  timeframe: string;
+  scene: string;
+  speed: string;
+  camera: string;
+}
+
+export interface VideoBlueprintData {
+  targetLengthSeconds: number;
+  timelineCuts: VideoCut[];
+  afterEffectsRecipe: string;
+  speedRampingCurve: string;
+  audioDropMarker: string;
+  renderSettings: string;
+}
+
+export interface GrowthHackItem {
+  name: string;
+  category: string;
+  instruction: string;
+  whyItWorks: string;
+}
+
+export interface SeoTrendPromptResult {
+  searchPrompt: string;
+  targetKeywords: string[];
+  exploreGuidance: string;
+  organizedTags: string[];
+}
+
+export interface ThumbnailCaptionInfoResult {
+  thumbnailPrompt: string;
+  caption: string;
+  postInfoNotes: string;
+}
+
+export interface SoundRecommendationResult {
+  musicType: string;
+  trackMood: string;
+  bpm: number;
+  searchQuery: string;
+  trendingAudioTrick: string;
+}
+
+export interface ExpandedIdeaPackage {
+  agreedText: string;
+  // Result 1: Prompt for searching for SEO based on topic & analysis + organized tags
+  seoTrendPrompt: SeoTrendPromptResult;
+  // Result 2: Prompt for image generation
+  imagePrompt: string;
+  imageDirectorNotes: string;
+  // Result 3: Prompt for thumbnail, caption, and info
+  thumbnailCaptionInfo: ThumbnailCaptionInfoResult;
+  caption: string;
+  // Result 4: JSON prompt for video generation
+  videoBlueprint: VideoBlueprintData;
+  // Result 5: No copyright music type / idea matching the mood
+  soundRecommendation: SoundRecommendationResult;
+  hacksAndTricks?: GrowthHackItem[];
+  organizedHashtags?: {
+    broadExplore: string[];
+    nicheIndustry: string[];
+    lowCompetition: string[];
+    signatureBrand: string[];
+  };
+}
+
+export type PostStatus = 'posted' | 'draft';
+
+export interface CreatorPostItem {
+  id: string;
+  accountId: string;
+  status: PostStatus;
+  postTitle: string;
+  createdDate: string;
+  postedDate?: string;
+  format?: string;
+  caption?: string;
+  imagePrompt?: string;
+  thumbnailPrompt?: string;
+  videoJson?: string;
+  audioQuery?: string;
+  tags?: string[];
+  views: number;
+  reach: number;
+  likes: number;
+  comments: number;
+  shares: number;
+  saves: number;
+  watchTimeSeconds?: number;
+  retentionRate?: number;
+  notes?: string;
+  screenshotPreviews?: string[];
 }
 
 export interface LoggedPostInsight {
   id: string;
   accountId: string;
+  status?: PostStatus;
   postTitle: string;
+  createdDate?: string;
   postDate: string;
+  postedDate?: string;
+  format?: string;
+  caption?: string;
+  imagePrompt?: string;
+  thumbnailPrompt?: string;
+  videoJson?: string;
+  audioQuery?: string;
+  tags?: string[];
   views: number;
   reach: number;
   likes: number;

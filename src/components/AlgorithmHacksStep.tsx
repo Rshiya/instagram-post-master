@@ -65,11 +65,11 @@ export const AlgorithmHacksStep: React.FC<AlgorithmHacksStepProps> = ({
       category: 'EYE-TRACKING / DWELL TIME',
       color: '#ef4444',
       badge: 'PRIORITY 1',
-      summary: 'Never start with a fade-in. First frame must deliver high visual contrast with the bold Persian punchline.',
+      summary: 'Never start with a fade-in. First frame must deliver high visual contrast with the bold English punchline.',
       fullExplanation:
-        'Instagram algorithm monitors the "Dwell Time" of the first 1.5 seconds. If over 65% of scrollers pause for more than 1.5s, the post is flagged as high-affinity and syndicated to the Explore feed. Start with an immediate punch, bold Vazirmatn typography, and no introductory filler.',
+        'Instagram algorithm monitors the "Dwell Time" of the first 1.5 seconds. If over 65% of scrollers pause for more than 1.5s, the post is flagged as high-affinity and syndicated to the Explore feed. Start with an immediate punch, bold Plus Jakarta Sans typography, and zero introductory filler.',
       actionChecklist: [
-        'Place the Persian bold headline directly in the visual upper-third on frame 0:00.',
+        'Place the bold English headline directly in the visual upper-third on frame 0:00.',
         'Ensure the subject has high contrast against the background plate.',
         'Use an audio riser or swoosh SFX that triggers an auditory alert within 0.4s.',
       ],
@@ -82,7 +82,7 @@ export const AlgorithmHacksStep: React.FC<AlgorithmHacksStepProps> = ({
       badge: 'COMPLETION HACK',
       summary: 'Pose an unresolvable paradoxical question at second 2.8 so the user cannot scroll away.',
       fullExplanation:
-        'The Instagram recommendation engine penalizes videos where drop-off occurs at second 2 to 3. By inserting a paradoxical claim (e.g., "The real reason you are still tired has nothing to do with sleep..."), you bridge the drop-off chasm and pull viewers through to the 8-second mark.',
+        'The Instagram recommendation engine penalizes videos where drop-off occurs at second 2 to 3. By inserting a paradoxical claim (e.g., "The real reason traditional SEO is dying in 2026 has nothing to do with backlinks..."), you bridge the drop-off chasm and pull viewers through to the 8-second mark.',
       actionChecklist: [
         'Introduce the paradox between 0:02.0s and 0:03.0s.',
         'Delay the resolution to the final 2 seconds.',
@@ -99,8 +99,8 @@ export const AlgorithmHacksStep: React.FC<AlgorithmHacksStepProps> = ({
       fullExplanation:
         'When an account achieves a Save-to-Reach ratio above 5%, Instagram’s feed classifier categorizes the content as high-value evergreen knowledge. This pushes the post from the follower feed directly into the top row of the Explore grid.',
       actionChecklist: [
-        'Structure the post as a 3-point mental model, checklist, or philosophical rule.',
-        'Include a explicit call: "Save this post for when you feel off-track".',
+        'Structure the post as a 3-point mental model, checklist, or architectural rule.',
+        'Include an explicit call: "Save this roadmap before hiring your next web developer or agency".',
         'Add bookmark icon cue in the bottom right corner.',
       ],
       algorithmMetric: '1 Save = Equivalent algorithmic push of 6 standard likes.',
@@ -112,13 +112,28 @@ export const AlgorithmHacksStep: React.FC<AlgorithmHacksStepProps> = ({
       badge: 'VIRAL MULTIPLIER',
       summary: 'Direct Message forwards trigger Instagram’s private graph multiplier, pushing you into friends’ feeds.',
       fullExplanation:
-        'Instagram Adam Mosseri publicly confirmed that DM shares are the single fastest-growing signal for viral distribution. Content that makes someone think of a specific close friend (relatable nocturnal solitude, fitness struggle, or counter-intuitive truth) spreads exponentially through DMs.',
+        'Instagram leadership publicly confirmed that DM shares are the single fastest-growing signal for viral distribution. Content that makes someone think of a co-founder, colleague, or friend spreads exponentially through DMs.',
       actionChecklist: [
-        'Write emotionally resonant Persian copy that articulates a feeling the reader was unable to express.',
-        'Prompt the viewer: "Send this to the friend who understands silence."',
+        'Write high-leverage English copy that articulates a technical truth builders discuss privately.',
+        'Prompt the viewer: "Send this to the builder who needs to see this architecture."',
         'Ensure the thumbnail preview in DMs looks intriguing with clear typography.',
       ],
       algorithmMetric: 'Posts with >100 DM shares enter explore within 90 minutes.',
+    },
+    {
+      title: 'The Freelance Client Inbound Funnel ("Comment AUDIT")',
+      category: 'CLIENT CONVERSION',
+      color: '#00f2fe',
+      badge: 'REVENUE CONVERTER',
+      summary: 'Convert Explore traffic into $5k-$15k custom website and AI consulting clients via automated DM delivery.',
+      fullExplanation:
+        'Virality without monetization is wasted attention. By combining physical luxury job-site credibility with high-level AI/AEO insights and instructing viewers to "Comment AUDIT", you funnel qualified business owners and founders directly into your DMs for website audits and project quotes.',
+      actionChecklist: [
+        'Include a clear client CTA in the caption: "Comment AUDIT for my free 2026 Website & AEO Roadmap".',
+        'Deliver a high-value PDF roadmap instantly in DMs via automated responder.',
+        'Follow up with an invitation to book a 15-minute architecture call for custom web development.',
+      ],
+      algorithmMetric: 'Converts 2-5% of post comments into booked client discovery calls.',
     },
     {
       title: 'The 45-Minute Comment Velocity Window',
@@ -160,7 +175,7 @@ export const AlgorithmHacksStep: React.FC<AlgorithmHacksStepProps> = ({
         'The human eye habituates to constant velocity within 2 seconds. Modulating speed through dynamic speed ramping in the After Effects Graph Editor keeps the dopamine receptors engaged and prevents drop-off during the middle section of the video.',
       actionChecklist: [
         '0:00 to 0:00.8s: 160% speed (high adrenaline camera punch).',
-        '0:00.8 to 0:05.5s: 100% speed (clear readable pacing for Persian text).',
+        '0:00.8 to 0:05.5s: 100% speed (clear readable pacing for high-impact English text).',
         '0:05.5 to 0:08.0s: 70% slow-mo (heavy emotional weight on the signature punchline).',
       ],
       algorithmMetric: 'Eliminates mid-video drop-off curve entirely.',
@@ -172,10 +187,10 @@ export const AlgorithmHacksStep: React.FC<AlgorithmHacksStepProps> = ({
       badge: 'CRAWLER ARCHITECTURE',
       summary: 'Never use only 2M+ giant tags. Crawl Tier 3 (10k-100k) first, then unlock the millions feed.',
       fullExplanation:
-        'The Instagram hashtag crawler tests posts in a progressive funnel: Tier 3 (Low Competition 10k-100k) where your post easily ranks in "Top Posts" for hours. Once the algorithm observes strong click-through, it promotes the post to Tier 2 (Niche Persian 100k-500k), and finally Tier 1 (Explore Giants).',
+        'The Instagram hashtag crawler tests posts in a progressive funnel: Tier 3 (Low Competition 10k-100k) where your post easily ranks in "Top Posts" for hours. Once the algorithm observes strong click-through, it promotes the post to Tier 2 (Target Niche Industry 100k-500k), and finally Tier 1 (Explore Giants).',
       actionChecklist: [
         'Tier 1 (Broad Explore 500k-2M): 5 tags.',
-        'Tier 2 (Niche Persian 100k-500k): 5 tags.',
+        'Tier 2 (Target Niche / Industry 100k-500k): 5 tags.',
         'Tier 3 (Low Competition 10k-100k): 4 tags.',
         'Tier 4 (Signature Brand Anchor): 2 tags.',
       ],
@@ -188,9 +203,9 @@ export const AlgorithmHacksStep: React.FC<AlgorithmHacksStepProps> = ({
       badge: 'HIDDEN SEO INJECTION',
       summary: 'Meta uses optical character recognition to read text in the image and index it for Explore search.',
       fullExplanation:
-        'Instagram’s computer vision model reads every Persian and English word in your image. When your typography matches search queries, your post appears in search results without needing hashtags. Always fill out the Instagram "Alt Text" field with natural language semantic keywords.',
+        'Instagram’s computer vision model reads every word in your typography overlay and graphic slides. When your typography matches search queries, your post appears in search results without needing hashtags. Always fill out the Instagram "Alt Text" field with natural language semantic keywords.',
       actionChecklist: [
-        'Ensure Persian typography in the image is clean with high contrast (Vazirmatn Bold).',
+        'Ensure English typography in the image is clean with high contrast (Plus Jakarta Sans / Inter Bold).',
         'In Instagram Advanced Settings: Paste the 8 semantic keywords into the Alt Text field.',
         'Include natural keyword phrasing in the first line of the caption.',
       ],
@@ -463,7 +478,7 @@ export const AlgorithmHacksStep: React.FC<AlgorithmHacksStepProps> = ({
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2 text-[10px] text-neutral-500 truncate font-persian" dir="rtl">
+                <div className="mt-3 pt-2 text-[10px] text-neutral-400 truncate font-mono">
                   {acc.signatureSignoff}
                 </div>
               </div>

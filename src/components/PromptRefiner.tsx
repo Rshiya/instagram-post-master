@@ -81,7 +81,7 @@ export const PromptRefiner: React.FC<PromptRefinerProps> = ({
   const quickNotesSuggestions = [
     'Add anamorphic lens flares and volumetric rain reflections',
     'Enhance dramatic chiaroscuro Rembrandt lighting with warm tungsten backlight',
-    'Ensure upper 35% is clear negative space for Persian typography overlay',
+    'Ensure upper 35% is clear negative space for high-contrast English typography overlay',
     'Emulate analog Kodak Portra 800 grain with organic skin micro-texture',
     'Switch camera angle to a low-angle Dutch tilt with deep perspective lines',
   ];
@@ -101,7 +101,7 @@ export const PromptRefiner: React.FC<PromptRefinerProps> = ({
               Level-2 Optical Prompt Refinement Engine
             </h2>
             <p className="text-xs text-neutral-400 max-w-2xl leading-relaxed">
-              A second instance of Gemini audits the base prompt, optimizes camera body, focal length, volumetric lighting, and tactile film textures, and reserves dedicated negative space for your Persian artwork typography.
+              A second instance of Gemini audits the base prompt, optimizes camera body, focal length, volumetric lighting, and tactile film textures, and reserves dedicated negative space for your high-contrast typography and technical overlays.
             </p>
           </div>
 

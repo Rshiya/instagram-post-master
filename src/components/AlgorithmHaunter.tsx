@@ -35,13 +35,15 @@ export const AlgorithmHaunter: React.FC<AlgorithmHaunterProps> = ({
       'gemini ai prompt generator',
       'reels growth strategy',
       'aesthetic motion editing',
-      'persian typography design',
+      'modern web architecture',
+      'fullstack freelance client acquisition',
+      'aeo search engine optimization',
     ],
     hashtagTiers: {
       broadExplore: ['#explore', '#viral', '#trending', '#reels', '#instagram', '#explorepage'],
-      nichePersian: ['#رشد_فردی', '#روانشناسی_موفقیت', '#ذهنیت_برنده', '#محتوای_ناب'],
-      lowCompetition: ['#تولیدمحتوا_با_هوش_مصنوعی', '#افتر_افکت_فارسی', '#ترفند_رشد_پیج'],
-      signatureBrand: ['#AlgoGhost', `#${activePersona.id}_studio`, '#independent_mind'],
+      nichePersian: ['#webdeveloper', '#aiarchitecture', '#freelancebuilder', '#techcraftsman'],
+      lowCompetition: ['#aeo2026', '#luxurypenthousewiring', '#clientinboundengine'],
+      signatureBrand: ['#AlgoGhost', `#${activePersona.id}_studio`, '#superintelliget'],
     },
   };
 
@@ -192,11 +194,11 @@ export const AlgorithmHaunter: React.FC<AlgorithmHaunterProps> = ({
               <span className="text-[10px] text-neutral-500 font-mono">100K - 500K Posts</span>
             </div>
             <p className="text-[11px] text-neutral-400">
-              Persian audience tags targeted to your persona niche
+              Targeted industry & client niche tags
             </p>
             <div className="flex flex-wrap gap-1.5 pt-2">
               {hauntData.hashtagTiers.nichePersian.map((tag, i) => (
-                <span key={i} className="text-xs font-persian text-neutral-300 bg-neutral-900 px-2 py-0.5 rounded border border-neutral-800" dir="rtl">
+                <span key={i} className="text-xs font-mono text-neutral-300 bg-neutral-900 px-2 py-0.5 rounded border border-neutral-800">
                   {tag}
                 </span>
               ))}
@@ -214,7 +216,7 @@ export const AlgorithmHaunter: React.FC<AlgorithmHaunterProps> = ({
             </p>
             <div className="flex flex-wrap gap-1.5 pt-2">
               {hauntData.hashtagTiers.lowCompetition.map((tag, i) => (
-                <span key={i} className="text-xs font-persian text-neutral-300 bg-neutral-900 px-2 py-0.5 rounded border border-neutral-800" dir="rtl">
+                <span key={i} className="text-xs font-mono text-neutral-300 bg-neutral-900 px-2 py-0.5 rounded border border-neutral-800">
                   {tag}
                 </span>
               ))}
@@ -290,15 +292,15 @@ export const AlgorithmHaunter: React.FC<AlgorithmHaunterProps> = ({
                   <h4 className="text-sm font-bold text-neutral-100">
                     {tf.name}
                   </h4>
-                  <span className="text-[11px] text-neutral-500 font-persian" dir="rtl">{tf.persianName}</span>
+                  <span className="text-[11px] text-neutral-400 font-mono">{tf.persianName}</span>
                 </div>
                 <span className="text-xs font-mono text-rose-400 bg-rose-950/60 px-2 py-0.5 rounded border border-rose-900/60">
                   EXPLORE_TRIGGER
                 </span>
               </div>
 
-              <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-850 text-xs text-neutral-200 leading-relaxed font-persian text-right" dir="rtl">
-                <strong>ساختار هوک:</strong> "{tf.hookStructure}"
+              <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-850 text-xs text-neutral-200 leading-relaxed font-english">
+                <strong className="text-rose-400">HOOK FORMULA:</strong> "{tf.hookStructure}"
               </div>
 
               <div className="space-y-1 text-[11px] text-neutral-400">

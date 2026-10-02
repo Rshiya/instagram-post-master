@@ -33,7 +33,7 @@ export const InstagramPostPreview: React.FC<InstagramPostPreviewProps> = ({
   const [activeSlide, setActiveSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(true);
   const [showSafeZones, setShowSafeZones] = useState(false);
-  const [captionMode, setCaptionMode] = useState<'english' | 'persian'>('english');
+  const [captionMode, setCaptionMode] = useState<'clientMagnet' | 'viralExplore'>('clientMagnet');
   const [copiedCaption, setCopiedCaption] = useState(false);
 
   React.useEffect(() => {
@@ -54,7 +54,7 @@ export const InstagramPostPreview: React.FC<InstagramPostPreviewProps> = ({
             No Post Generated Yet
           </h3>
           <p className="text-xs text-neutral-400 max-w-md mx-auto">
-            Head over to the Prompt Studio to generate your first viral package. The simulated Persian artwork canvas and live Instagram layout will appear here.
+            Head over to the Prompt Studio to generate your first high-converting package. The simulated English artwork canvas and live Instagram layout will appear here.
           </p>
         </div>
       </div>
@@ -165,7 +165,7 @@ export const InstagramPostPreview: React.FC<InstagramPostPreviewProps> = ({
               </div>
             </div>
 
-            {/* The Visual Artwork Canvas (Persian Artwork + Minimal English) */}
+            {/* The Visual Artwork Canvas (High-Converting English Typography) */}
             <div className="relative bg-neutral-900 flex items-center justify-center overflow-hidden">
               <div
                 className={`w-full ${aspectClass} relative overflow-hidden bg-neutral-950 flex flex-col justify-between p-6 select-none`}
@@ -215,36 +215,28 @@ export const InstagramPostPreview: React.FC<InstagramPostPreviewProps> = ({
                   </div>
                 )}
 
-                {/* Center Content: Persian Artwork Typography in Vazirmatn */}
+                {/* Center Content: English Typography & Visual Hierarchy */}
                 <div className="relative z-10 my-auto text-center space-y-4 px-2">
-                  {/* Minimal English Subtitle / Kicker */}
+                  {/* Category Kicker */}
                   <div className="text-center">
-                    <span className="text-[11px] font-medium tracking-widest uppercase font-english text-neutral-400 block mb-1">
-                      {currentSlideData ? currentSlideData.headlineEnglish : post.hookEnglish}
+                    <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-400 block mb-1">
+                      {currentSlideData ? `SLIDE ${activeSlide + 1} // ARCHITECTURE` : activePersona.tagline}
                     </span>
                     <div
-                      className="w-8 h-0.5 mx-auto opacity-60"
+                      className="w-10 h-0.5 mx-auto opacity-70"
                       style={{ backgroundColor: activePersona.accentColor }}
                     />
                   </div>
 
-                  {/* Primary Persian Hook in Vazirmatn */}
-                  <h3
-                    className="text-lg sm:text-xl font-bold text-neutral-100 font-persian leading-snug tracking-tight text-center drop-shadow-md"
-                    dir="rtl"
-                  >
-                    {currentSlideData ? currentSlideData.headlinePersian : post.hookPersian}
+                  {/* Primary High-Impact English Headline */}
+                  <h3 className="text-lg sm:text-xl font-extrabold text-neutral-100 font-english leading-snug tracking-tight text-center drop-shadow-lg">
+                    {currentSlideData ? currentSlideData.headlineEnglish : post.hookEnglish}
                   </h3>
 
-                  {/* Slide Body if in carousel mode */}
-                  {currentSlideData && (
-                    <p
-                      className="text-xs text-neutral-300 font-persian leading-relaxed text-center max-w-xs mx-auto drop-shadow"
-                      dir="rtl"
-                    >
-                      {currentSlideData.bodyPersian}
-                    </p>
-                  )}
+                  {/* Slide Body or Subtitle */}
+                  <p className="text-xs text-neutral-300 font-english leading-relaxed text-center max-w-xs mx-auto drop-shadow">
+                    {currentSlideData ? (currentSlideData.bodyEnglish || currentSlideData.bodyPersian) : (post.carouselSlides?.[0]?.bodyEnglish || post.bodyEnglish)}
+                  </p>
 
                   {/* Motion Prompt Watermark Cue */}
                   <div className="pt-2 text-[10px] text-neutral-500 font-mono tracking-wider">
@@ -254,7 +246,7 @@ export const InstagramPostPreview: React.FC<InstagramPostPreviewProps> = ({
 
                 {/* Bottom Signature Line: Universal Consistency */}
                 <div className="relative z-10 pt-3 border-t border-neutral-800/80 text-center">
-                  <p className="text-[11px] font-bold text-neutral-300 font-persian" dir="rtl">
+                  <p className="text-[11px] font-mono font-bold text-neutral-300">
                     {post.signatureSignoff}
                   </p>
                 </div>
@@ -321,24 +313,24 @@ export const InstagramPostPreview: React.FC<InstagramPostPreviewProps> = ({
               <div className="flex items-center gap-2 pt-1 border-t border-neutral-900">
                 <span className="text-[10px] text-neutral-500 font-mono">CAPTION_PREVIEW:</span>
                 <button
-                  onClick={() => setCaptionMode('english')}
+                  onClick={() => setCaptionMode('clientMagnet')}
                   className={`text-[10px] font-mono px-2 py-0.5 rounded cursor-pointer ${
-                    captionMode === 'english'
+                    captionMode === 'clientMagnet'
                       ? 'bg-neutral-800 text-neutral-100 font-bold'
                       : 'text-neutral-500 hover:text-neutral-300'
                   }`}
                 >
-                  Trending English 🔥
+                  Client Magnet (DM CTA) 💼
                 </button>
                 <button
-                  onClick={() => setCaptionMode('persian')}
-                  className={`text-[10px] font-persian px-2 py-0.5 rounded cursor-pointer ${
-                    captionMode === 'persian'
+                  onClick={() => setCaptionMode('viralExplore')}
+                  className={`text-[10px] font-mono px-2 py-0.5 rounded cursor-pointer ${
+                    captionMode === 'viralExplore'
                       ? 'bg-neutral-800 text-neutral-100 font-bold'
                       : 'text-neutral-500 hover:text-neutral-300'
                   }`}
                 >
-                  فارسی عمیق
+                  Full Roadmap / Explore ⚡
                 </button>
               </div>
 
@@ -347,13 +339,13 @@ export const InstagramPostPreview: React.FC<InstagramPostPreviewProps> = ({
                 <span className="font-bold text-neutral-100 mr-1.5 font-mono">
                   @{activePersona.id}_official
                 </span>
-                {captionMode === 'english' ? (
+                {captionMode === 'clientMagnet' ? (
                   <span className="line-clamp-3 font-english">
                     {post.trendyEnglishCaption || post.bodyEnglish}
                   </span>
                 ) : (
-                  <span className="line-clamp-3 font-persian" dir="rtl">
-                    {post.bodyPersian}
+                  <span className="line-clamp-3 font-english">
+                    {post.bodyEnglish}
                   </span>
                 )}
               </div>
@@ -399,8 +391,8 @@ export const InstagramPostPreview: React.FC<InstagramPostPreviewProps> = ({
               <p className="text-[11px] text-neutral-400">
                 Source: <strong className="text-neutral-300">{post.soundDesign.copyrightFreeSource}</strong>
               </p>
-              <p className="text-[11px] text-neutral-400 font-persian text-right" dir="rtl">
-                هماهنگی بیت دراپ: <span className="text-neutral-300">{post.soundDesign.dropTiming}</span>
+              <p className="text-[11px] text-neutral-400 font-mono">
+                Drop Sync Cadence: <span className="text-neutral-300">{post.soundDesign.dropTiming}</span>
               </p>
               <div className="mt-2 pt-2 border-t border-neutral-900">
                 <span className="text-[10px] text-neutral-500 font-mono block mb-1">

@@ -77,8 +77,8 @@ export const DailyRoutinePlanner: React.FC<DailyRoutinePlannerProps> = ({
             <span className="text-neutral-500 font-mono text-[11px]">ACTIVE_SIGNATURE_TONE:</span>
             <strong className="text-rose-400">{activePersona.signatureTone}</strong>
           </div>
-          <div className="flex items-center gap-2 text-neutral-400 italic font-persian" dir="rtl">
-            <span className="text-neutral-500 font-sans" dir="ltr">Permanent Signoff:</span>
+          <div className="flex items-center gap-2 text-neutral-400 italic font-mono">
+            <span className="text-neutral-500 font-sans">Permanent Signoff:</span>
             <span className="text-neutral-200 font-medium">"{activePersona.defaultSignoff}"</span>
           </div>
         </div>
@@ -124,12 +124,12 @@ export const DailyRoutinePlanner: React.FC<DailyRoutinePlannerProps> = ({
                     🎯 <strong className="text-neutral-300">Objective:</strong> {slot.objective}
                   </div>
 
-                  {/* Bilingual Hook */}
+                  {/* High-Retention Hook */}
                   <div className="bg-neutral-950 p-3 rounded-lg border border-neutral-850 space-y-1.5 my-3">
-                    <div className="text-xs font-bold text-neutral-100 font-persian text-right leading-relaxed" dir="rtl">
+                    <div className="text-xs font-bold text-neutral-100 font-english leading-relaxed">
                       {slot.hookPersian}
                     </div>
-                    <div className="text-[11px] text-neutral-400 font-english italic text-left" dir="ltr">
+                    <div className="text-[11px] text-neutral-400 font-english italic">
                       "{slot.hookEnglish}"
                     </div>
                   </div>

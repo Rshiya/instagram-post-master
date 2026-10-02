@@ -59,11 +59,11 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="flex items-center gap-2 text-[11px] text-neutral-400 mt-0.5">
               <span>Gemini 3 Pro + Flash</span>
               <span aria-hidden="true">·</span>
-              <span>Persian Visuals + Viral Captions</span>
+              <span>English Explore & Client Acquisition</span>
               <span aria-hidden="true">·</span>
               <span className="flex items-center gap-1 text-emerald-400">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-                <span>Explore Ready</span>
+                <span>Explore & Client Ready</span>
               </span>
             </div>
           </div>
@@ -84,7 +84,7 @@ export const Header: React.FC<HeaderProps> = ({
                       ? 'bg-neutral-800 text-neutral-100 font-medium shadow-sm border border-neutral-700'
                       : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800/40'
                   }`}
-                  title={`${p.name} — ${p.persianTitle}`}
+                  title={`${p.name} — ${p.tagline}`}
                 >
                   <span
                     className="w-2 h-2 rounded-full inline-block"
@@ -105,7 +105,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="text-neutral-400 font-mono text-[11px]">VOICE_SIGNATURE:</span>
             <span className="text-neutral-100 font-medium">{activePersona.signatureTone}</span>
             <span className="text-neutral-600">/</span>
-            <span className="text-neutral-400 italic truncate max-w-md font-persian" dir="rtl">
+            <span className="text-neutral-400 italic truncate max-w-md font-mono">
               "{activePersona.defaultSignoff}"
             </span>
           </div>

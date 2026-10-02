@@ -147,7 +147,7 @@ export const PersonaBattleLab: React.FC<PersonaBattleLabProps> = ({
                         <h4 className="text-sm font-bold text-neutral-100">
                           {matchedPersona.name}
                         </h4>
-                        <span className="text-[11px] text-neutral-400 font-persian" dir="rtl">
+                        <span className="text-[11px] text-neutral-400 font-mono">
                           {matchedPersona.persianTitle}
                         </span>
                       </div>
@@ -159,13 +159,13 @@ export const PersonaBattleLab: React.FC<PersonaBattleLabProps> = ({
                       </div>
                     </div>
 
-                    {/* Persian Artwork Hook Preview */}
+                    {/* High-Retention Hook Preview */}
                     <div className="bg-neutral-950 p-3 rounded-xl border border-neutral-850 my-3 space-y-1.5">
-                      <span className="text-[10px] text-neutral-500 font-mono block">ARTWORK HOOK (FA):</span>
-                      <p className="text-xs font-bold text-neutral-100 font-persian text-right leading-relaxed" dir="rtl">
+                      <span className="text-[10px] text-neutral-500 font-mono block">PRIMARY VIRAL HOOK (EN):</span>
+                      <p className="text-xs font-bold text-neutral-100 font-english leading-relaxed">
                         {res.persianHook}
                       </p>
-                      <p className="text-[11px] text-neutral-400 font-english italic text-left" dir="ltr">
+                      <p className="text-[11px] text-neutral-400 font-english italic">
                         "{res.englishSubtitle}"
                       </p>
                     </div>

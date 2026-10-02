@@ -21,28 +21,28 @@ export const MetaPromptLibrary: React.FC<MetaPromptLibraryProps> = ({ activePers
       id: 'gemini_7day',
       title: '7-Day Viral Batch Scriptwriting Prompt',
       targetModel: 'Google Gemini 3.1 Pro Preview / Flash',
-      description: 'System instruction to generate 7 days of high-retention bilingual Persian/English content maintaining strict voice signature.',
+      description: 'System instruction to generate 7 days of high-retention English content and freelance client acquisition funnels.',
       prompt: `[System Instruction for Gemini Pro]:
 You are the elite Instagram growth director and lead viral scriptwriter for the account "@${activePersona.id}_official".
-Your audience is Persian-speaking youth and deep thinkers, paired with trendy, punchy English captions.
+Your audience is global English-speaking builders, creators, founders, and clients looking for high-tier website, AI, and digital architecture.
 
 BRAND SIGNATURE VOICE:
 - Persona: ${activePersona.name} (${activePersona.persianTitle})
 - Core Tone: ${activePersona.signatureTone}
 - Mandatory Closing Signoff (MUST end every single post): "${activePersona.defaultSignoff}"
-- Primary Font: Vazirmatn (Farsi) + Plus Jakarta Sans (English)
+- Primary Typography: Bold High-Contrast Modern Sans (Plus Jakarta Sans / Inter)
 
 TASK:
 Generate 7 viral Instagram posts for the theme "${topic}".
 For each day, provide:
-1. 0-1.5s Stop-Rate Hook in Persian for the Artwork image (max 10 words, high curiosity gap)
-2. Minimal English subtitle for the image artwork
-3. Viral English Caption with scroll-stopping 1st line, generous spacing, and strong comment trigger
+1. 0-1.5s Stop-Rate Hook in English for the Graphic Canvas (max 10 words, high curiosity gap)
+2. Aesthetic subtitle or value kicker for the image artwork
+3. Viral English Caption with scroll-stopping 1st line, generous spacing, and strong DM / Comment conversion trigger
 4. 5-Slide Carousel Breakdown (Slide 1 Hook, Slide 2 Trap, Slide 3 Revelation, Slide 4 Strategy, Slide 5 Call To Action)
 5. Fast-paced After Effects editing cue (cut markers, sound drop sync)
 6. Copyright-free music query & BPM
 7. 4-Tier Hashtag Stack (Explore, Niche, Low-Comp, Brand Tag)
-8. ManyChat / DM trigger keyword.
+8. ManyChat / DM trigger keyword (e.g. "AUDIT" or "BLUEPRINT").
 
 Output in clean, structured Markdown.`,
     },
@@ -50,14 +50,14 @@ Output in clean, structured Markdown.`,
       id: 'midjourney_art',
       title: 'Cinematic Masterpiece Photography Prompt',
       targetModel: 'Midjourney v6.1 / Gemini 3.1 Flash Image',
-      description: 'Generates hyper-realistic portrait photography with cinematic lighting and reserved negative space for Persian typography.',
+      description: 'Generates hyper-realistic portrait photography with cinematic lighting and reserved negative space for English typography.',
       prompt: `Masterpiece cinematic editorial photography depicting "${topic}", formatted for Instagram 4:5 portrait aspect ratio.
 Subject: Solitary figure embodying the persona "${activePersona.name}", ${activePersona.visualStyle}.
 Lighting: Dramatic chiaroscuro Rembrandt lighting, warm 3200K rim light accents, soft volumetric atmospheric fog and dust motes.
 Camera: Shot on Hasselblad H6D-100c with Cooke Anamorphic /i 50mm f/1.2 lens, shallow depth of field, gorgeous circular bokeh.
 Color Palette: Muted desaturated slate background with striking ${activePersona.accentColor} neon reflections.
 Texture: Authentic 35mm Kodak Portra 800 film grain, tactile clothing fabric weave, organic skin micro-pores.
-Composition: Clean negative space in upper third specifically reserved for Persian typography overlay.
+Composition: Clean negative space in upper third specifically reserved for bold English typography and technical HUD overlay.
 --ar 4:5 --v 6.1 --style raw --q 2`,
     },
     {
@@ -69,7 +69,7 @@ Composition: Clean negative space in upper third specifically reserved for Persi
 1. LAYER CUTOUT: In Photoshop, isolate subject with Select Subject; fill background with Generative Fill.
 2. 2.5D PARALLAX: Place Background at Z: +300px with 10px blur. Place Subject at Z: 0px. Camera moves forward along Z-axis by 120px over 7 seconds with continuous Ease-Out curve.
 3. ORGANIC BREATHING: Add Puppet Pin to subject's chest. Apply expression: wiggle(0.4, 2) on pin position for subtle living breath simulation.
-4. TEXT KINETIC REVEAL: Persian font "Vazirmatn Bold" appears word-by-word (0.08s stagger per word). Minimal English subtitle fades in softly below.
+4. TEXT KINETIC REVEAL: High-contrast English typography appears word-by-word (0.08s stagger per word). Value subtitle fades in softly below.
 5. SPEED RAMP: 0:00 to 0:00.8 at 150% speed (instant scroll stop); 0:00.8 to 0:06 at 100% normal speed; 0:06 to 0:08 at 80% slow-mo punchline.
 6. AUDIO SYNC: Hard cut on the bass drop at 0:02.2s.
 7. RENDER: 1080x1350 (4:5) or 1080x1920 (9:16) H.264 24Mbps 30fps.`,

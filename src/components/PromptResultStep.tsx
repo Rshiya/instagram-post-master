@@ -100,7 +100,7 @@ export const PromptResultStep: React.FC<PromptResultStepProps> = ({
             </h2>
 
             <p className="text-xs text-neutral-300 max-w-2xl leading-relaxed pt-1">
-              Your prompt was generated and double-checked by a second Gemini instance to ensure photorealistic optics, proper lighting, and reserved negative space for your Persian artwork text.
+              Your prompt was generated and double-checked by a second Gemini instance to ensure photorealistic optics, proper lighting, and reserved negative space for bold English typography and technical HUD graphics.
             </p>
           </div>
 
@@ -163,13 +163,13 @@ export const PromptResultStep: React.FC<PromptResultStepProps> = ({
         )}
       </div>
 
-      {/* Persian Artwork Preview + Trendy English Caption Grid */}
+      {/* Artwork Preview + Trendy English Caption Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Persian Artwork Card Simulation */}
+        {/* Left: Graphic Artwork Card Simulation */}
         <div className="lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-neutral-300 font-mono">
-              PERSIAN_IMAGE_ARTWORK_PREVIEW
+              ARTWORK_TYPOGRAPHY_PREVIEW (English Canvas)
             </span>
             <span className="text-xs text-neutral-500 font-mono">Aspect: {post.aspectRatio}</span>
           </div>
@@ -193,40 +193,37 @@ export const PromptResultStep: React.FC<PromptResultStepProps> = ({
               />
             </div>
 
-            {/* Center: Persian Headline in Vazirmatn */}
+            {/* Center: English Headline in Plus Jakarta Sans */}
             <div className="relative z-10 text-center my-auto px-4">
-              <h3
-                className="text-xl sm:text-2xl font-extrabold text-neutral-100 font-persian leading-snug drop-shadow-lg"
-                dir="rtl"
-              >
-                {post.hookPersian}
+              <h3 className="text-xl sm:text-2xl font-extrabold text-neutral-100 font-sans leading-snug drop-shadow-lg">
+                {post.hookEnglish || post.hookPersian}
               </h3>
               <p className="text-[10px] text-neutral-500 font-mono mt-3">
-                [Vazirmatn Bold · 2.5D Parallax Ready]
+                [Plus Jakarta Sans Bold · 2.5D Parallax Ready]
               </p>
             </div>
 
             {/* Bottom: Signature Mark */}
             <div className="relative z-10 pt-3 border-t border-neutral-850 text-center">
-              <p className="text-xs font-bold text-neutral-300 font-persian" dir="rtl">
+              <p className="text-xs font-bold text-neutral-300 font-mono">
                 {currentAccount.signatureSignoff}
               </p>
             </div>
           </div>
 
           <div className="flex items-center justify-between text-xs text-neutral-400">
-            <span>Use this Persian text when editing in Photoshop / After Effects</span>
+            <span>Use this on-screen English text overlay in Photoshop / Premiere / After Effects</span>
             <button
-              onClick={() => handleCopy(`${post.hookPersian}\n${post.hookEnglish}`, 'fa_hook')}
+              onClick={() => handleCopy(`${post.hookEnglish}`, 'en_hook')}
               className="text-rose-400 hover:text-rose-300 flex items-center gap-1 cursor-pointer font-mono text-[11px]"
             >
-              {copiedKey === 'fa_hook' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-              <span>Copy Persian Text</span>
+              {copiedKey === 'en_hook' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>Copy Hook Text</span>
             </button>
           </div>
         </div>
 
-        {/* Right: Caption Deck (Trendy English / Persian) */}
+        {/* Right: Caption Deck (Explore Caption / Client Pitch) */}
         <div className="lg:col-span-6 space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-neutral-300 font-mono">
@@ -243,18 +240,18 @@ export const PromptResultStep: React.FC<PromptResultStepProps> = ({
                     : 'text-neutral-400 hover:text-neutral-200'
                 }`}
               >
-                Trending English 🔥
+                Viral Explore Caption 🔥
               </button>
               <button
                 type="button"
                 onClick={() => setCaptionMode('persian')}
-                className={`px-3 py-1 text-xs rounded transition-all cursor-pointer font-persian ${
+                className={`px-3 py-1 text-xs rounded transition-all cursor-pointer ${
                   captionMode === 'persian'
                     ? 'bg-neutral-800 text-neutral-100 font-bold'
                     : 'text-neutral-400 hover:text-neutral-200'
                 }`}
               >
-                کپشن فارسی
+                Client Lead Magnet 💼
               </button>
             </div>
           </div>
@@ -269,9 +266,9 @@ export const PromptResultStep: React.FC<PromptResultStepProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="space-y-3 font-persian text-xs text-neutral-200 leading-relaxed whitespace-pre-line text-right" dir="rtl">
-                  {post.bodyPersian}
-                  <div className="pt-2 border-t border-neutral-900 text-rose-400 font-persian text-xs font-bold">
+                <div className="space-y-3 font-english text-xs text-neutral-200 leading-relaxed whitespace-pre-line">
+                  {post.bodyPersian || post.bodyEnglish}
+                  <div className="pt-2 border-t border-neutral-900 text-cyan-400 font-mono text-xs font-semibold">
                     {currentAccount.signatureSignoff}
                   </div>
                 </div>
@@ -292,7 +289,7 @@ export const PromptResultStep: React.FC<PromptResultStepProps> = ({
                 const fullText =
                   captionMode === 'trendy_english'
                     ? `${post.trendyEnglishCaption || post.bodyEnglish}\n\n${currentAccount.signatureSignoff}\n\n${post.algorithmHaunt.hashtagTiers.broadExplore.join(' ')}`
-                    : `${post.bodyPersian}\n\n${currentAccount.signatureSignoff}\n\n${post.algorithmHaunt.hashtagTiers.broadExplore.join(' ')}`;
+                    : `${post.bodyPersian || post.bodyEnglish}\n\n${currentAccount.signatureSignoff}\n\n${post.algorithmHaunt.hashtagTiers.broadExplore.join(' ')}`;
                 handleCopy(fullText, 'caption_full');
               }}
               className="w-full py-2.5 bg-neutral-800 hover:bg-neutral-700 text-neutral-100 font-medium text-xs rounded-xl border border-neutral-700 flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
